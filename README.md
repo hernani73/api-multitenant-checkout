@@ -33,8 +33,9 @@ Certifique-se de ter instalado o [Node.js](https://nodejs.org/) na sua máquina 
 
 ### Instalação e Execução
 
-1. Clone o repositório ou navegue até a pasta do projeto:
+1. Clone o repositório:
    ```bash
+   git clone https://github.com/hernani73/api-multitenant-checkout.git
    cd api-multitenant-checkout
    ```
 
@@ -43,12 +44,10 @@ Certifique-se de ter instalado o [Node.js](https://nodejs.org/) na sua máquina 
    npm install
    ```
 
-3. Crie e configure o arquivo `.env` na raiz do seu projeto com base no modelo fornecido:
-   ```text
-   PORT=3001
-   NODE_ENV=development
-   JWT_SECRET=uma_chave_secreta_e_longa_para_o_seu_saas_123
-   STRIPE_API_KEY=sk_test_... (sua chave de testes do Stripe)
+3. Copie o modelo de variáveis de ambiente e preencha com os seus valores
+   (use uma chave de **teste** do Stripe, que começa com `sk_test_`):
+   ```bash
+   cp .env.example .env
    ```
 
 4. Suba o servidor em modo de desenvolvimento (o ambiente recarregará automaticamente com as suas alterações):

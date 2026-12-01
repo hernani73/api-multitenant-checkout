@@ -9,7 +9,9 @@ export class AuthController {
     next: NextFunction
   ): Promise<Response | void> {
     try {
-      const { email, passwordRaw } = request.body;
+      const { email } = request.body;
+      // Aceita "password" (padrão do README e do Postman) e "passwordRaw" (nome antigo)
+      const passwordRaw: string | undefined = request.body.password ?? request.body.passwordRaw;
 
       if (!email || !passwordRaw) {
         throw new AppError('E-mail e senha são obrigatórios para realizar o login.', 400);
